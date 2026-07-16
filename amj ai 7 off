@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AMJ · IA avancée</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0e1a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .iphone-card {
+      max-width: 420px;
+      width: 100%;
+      background: linear-gradient(145deg, #13182b, #0a0d1a);
+      border-radius: 48px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .scroll-vertical {
+      max-height: 780px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #6a5acd #1e2340;
+    }
+
+    .scroll-vertical::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-vertical::-webkit-scrollbar-track {
+      background: #1e2340;
+      border-radius: 20px;
+    }
+    .scroll-vertical::-webkit-scrollbar-thumb {
+      background: #6a5acd;
+      border-radius: 20px;
+    }
+
+    /* HEADER */
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 8px 0 12px 0;
+    }
+
+    .logo-s {
+      font-size: 58px;
+      font-weight: 800;
+      transform: scaleX(-1);
+      display: inline-block;
+      background: linear-gradient(135deg, #f472b6, #38bdf8, #f472b6);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientMove 3s ease-in-out infinite;
+      letter-spacing: -2px;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.3));
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .amj-stylet {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+      margin: -6px 0 14px 0;
+      font-style: italic;
+      transform: skewX(-2deg);
+    }
+
+    /* BOUTON BIENVENUE (toujours le même texte) */
+    .start-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 10px;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(135deg, #f472b6, #38bdf8, #a78bfa);
+      background-size: 250% 250%;
+      animation: gradientMove 4s ease infinite;
+      color: #fff;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 2px;
+      box-shadow: 0 6px 30px rgba(56, 189, 248, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.2s;
+      cursor: pointer;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .start-btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 2px 15px rgba(56, 189, 248, 0.7);
+    }
+
+    /* CONTACT MAIL (sur la page d'accueil uniquement) */
+    .contact-mail {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 14px 18px;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      transition: 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 18px;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+    }
+
+    .contact-mail i {
+      font-size: 28px;
+      color: #f472b6;
+      filter: drop-shadow(0 0 12px #f472b655);
+    }
+
+    .contact-mail span {
+      background: linear-gradient(135deg, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ÉCRAN DE CHAT (sans contact-mail) */
+    .screen-content {
+      background: rgba(18, 25, 45, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: 14px 12px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.1);
+      margin: 12px 0 10px 0;
+      transition: all 0.3s ease;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-hidden {
+      display: none;
+    }
+
+    .screen-title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(135deg, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a7c0ff;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      align-self: flex-start;
+    }
+
+    .back-btn:active {
+      transform: scale(0.94);
+      background: rgba(244, 114, 182, 0.15);
+    }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 4px;
+      min-height: 0;
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #6a5acd #1e2340;
+      max-height: 300px;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+    .chat-messages::-webkit-scrollbar-track {
+      background: #1e2340;
+      border-radius: 20px;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: #6a5acd;
+      border-radius: 20px;
+    }
+
+    .message {
+      padding: 8px 12px;
+      border-radius: 18px;
+      max-width: 90%;
+      font-size: 14px;
+      line-height: 1.4;
+      animation: fadeIn 0.25s ease;
+      word-wrap: break-word;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      background: linear-gradient(135deg, #1e2a4a, #2a3a6a);
+      align-self: flex-end;
+      color: #d0d9f0;
+      border-bottom-right-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .message.ai {
+      background: rgba(20, 30, 55, 0.7);
+      align-self: flex-start;
+      color: #e8edff;
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(244, 114, 182, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .message.ai .source {
+      font-size: 10px;
+      opacity: 0.5;
+      margin-top: 4px;
+      color: #a7c0ff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .message.ai .source i {
+      color: #38bdf8;
+    }
+
+    .message .image-preview {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .typing-indicator {
+      align-self: flex-start;
+      background: rgba(20, 30, 55, 0.6);
+      padding: 6px 12px;
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      color: #a7c0ff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(244, 114, 182, 0.15);
+    }
+
+    .typing-indicator .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      animation: blink 1.4s infinite both;
+    }
+
+    .typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Zone de saisie avec icônes plus petites */
+    .chat-input-area {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+      height: 40px;
+    }
+
+    .chat-input-area input::placeholder {
+      color: #6578a8;
+    }
+
+    .chat-input-area input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+    }
+
+    .chat-input-area .btn-group {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chat-input-area .btn-group button {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a7c0ff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-input-area .btn-group button:active {
+      transform: scale(0.92);
+      background: rgba(244, 114, 182, 0.15);
+    }
+
+    .chat-input-area .send-btn {
+      background: linear-gradient(135deg, #f472b6, #38bdf8);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-input-area .send-btn:active {
+      transform: scale(0.92);
+    }
+
+    .chat-input-area .send-btn:disabled {
+      opacity: 0.4;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .small-note {
+      font-size: 10px;
+      color: #6578a8;
+      text-align: center;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .creator {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: #6578a8;
+      padding: 10px 0 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      margin-top: 6px;
+    }
+
+    .creator strong {
+      background: linear-gradient(135deg, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<div class="iphone-card">
+  <div class="scroll-vertical" id="mainScroll">
+    <div class="logo-container"><span class="logo-s">S</span></div>
+    <div class="amj-stylet">AMJ</div>
+    <button class="start-btn" id="welcomeBtn"><i class="fas fa-hand-peace" style="margin-right: 8px;"></i> Bienvenue</button>
+
+    <!-- Lien email sur la page d'accueil uniquement -->
+    <a href="mailto:adouamanacet25@gmail.com" class="contact-mail">
+      <i class="fas fa-envelope"></i>
+      <span>Nous contacter</span>
+      <i class="fas fa-chevron-right" style="font-size: 14px; opacity: 0.5;"></i>
+    </a>
+
+    <div id="screenContainer" class="screen-content screen-hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; flex-shrink:0;">
+        <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="screen-title" id="dynamicTitle">AMJ IA</div>
+        <span style="width: 10px;"></span>
+      </div>
+      <div id="dynamicContent" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+        <!-- Le chat sera injecté ici -->
+      </div>
+    </div>
+
+    <div class="creator">
+      <i class="fas fa-snowflake" style="opacity: 0.3; margin-right: 6px;"></i>
+      créé par <strong>adoua MANACET Jocelino</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ===== DOM =====
+    const welcomeBtn = document.getElementById('welcomeBtn');
+    const backBtn = document.getElementById('backBtn');
+    const screenContainer = document.getElementById('screenContainer');
+    const dynamicContent = document.getElementById('dynamicContent');
+    const dynamicTitle = document.getElementById('dynamicTitle');
+    let isScreenVisible = false;
+
+    // ===== LOGIQUE DE CONVERSATION (inspirée du script Python) =====
+    const RESPONSES = {
+      salutation: {
+        patterns: [/\bbonjour\b/i, /\bsalut\b/i, /\bcoucou\b/i, /\bhello\b/i],
+        replies: [
+          "Bonjour☺️! Comment allez-vous aujourd'hui ?",
+          "Salut ! En quoi puis-je vous être utile ?",
+          "Coucou ! Ravie de vous revoir.",
+          "Bonjour à vous ! Que puis-je faire pour vous ?"
+        ]
+      },
+      humeur_positive: {
+        patterns: [/content/i, /heureux/i, /super/i, /génial/i, /bien/i, /ça va/i],
+        replies: [
+          "C'est merveilleux ! Je suis ravi pour vous.",
+          "La bonne humeur est contagieuse, continuez comme ça !",
+          "Génial ! Racontez-moi ce qui vous rend si heureux."
+        ]
+      },
+      humeur_negative: {
+        patterns: [/triste/i, /déprimé/i, /pas bien/i, /fatigué/i, /ennuie/i, /angoisse/i],
+        replies: [
+          "Je suis désolé d'apprendre cela. Voulez-vous en discuter ?",
+          "Prenez soin de vous. Une petite pause ou un verre d'eau peut aider.",
+          "Ce n'est pas grave d'aller mal. Je suis là pour vous écouter."
+        ]
+      },
+      nom: {
+        patterns: [/je m'appelle/i, /moi c'est/i, /mon nom est/i, /appelle-moi/i],
+        replies: [
+          "Ravi de vous rencontrer ! Comment se passe votre journée ?",
+          "Enchanté ! Quel est votre sujet préféré ?",
+          "Je retiens votre nom ! Parlez-moi de vous."
+        ]
+      },
+      demande_nom: {
+        patterns: [/comment tu t'appelles/i, /ton nom/i, /qui es-tu/i, /tu es qui/i],
+        replies: [
+          "Je suis AMJ IA, un assistant conversationnel créé par Adoua Manacet Jocelino.",
+          "On m'appelle AMJ IA. Je suis là pour discuter avec vous !",
+          "Je suis une IA avancée, conçue pour vous aider."
+        ]
+      },
+      meteo: {
+        patterns: [/météo/i, /\btemps\b/i, /\bil fait/i, /dehors/i],
+        replies: [
+          "Je ne peux pas consulter la météo en direct, mais j'espère qu'il fait beau chez vous !",
+          "Pas de capteurs ici, mais j'aime imaginer un ciel ensoleillé."
+        ]
+      },
+      heure: {
+        patterns: [/quelle heure/i, /il est quelle heure/i, /\bheure\b/i],
+        replies: [] // dynamique
+      },
+      blague: {
+        patterns: [/raconte une blague/i, /tu connais une blague/i, /fais-moi rire/i],
+        replies: [
+          "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau !",
+          "Que dit un zéro à un huit ? Belle ceinture !",
+          "Quel est le comble pour un électricien ? Ne pas être au courant."
+        ]
+      },
+      createur: {
+        patterns: [/qui t'a créé/i, /qui est ton créateur/i, /adoua/i, /manacet/i, /fondateur/i],
+        replies: [
+          "Adoua Manacet Jocelino est le fondateur d'AMJ Compagnie. C'est un développeur passionné qui a conçu cette IA.",
+          "Mon créateur est Adoua Manacet Jocelino, un talentueux développeur derrière AMJ.",
+          "Je suis l'œuvre d'Adoua Manacet Jocelino, le fondateur d'AMJ Compagnie."
+        ]
+      },
+      au_revoir: {
+        patterns: [/au revoir/i, /bye/i, /salut/i, /à plus/i, /quit/i, /exit/i, /stop/i],
+        replies: [
+          "Au revoir ! À bientôt, prenez soin de vous. 👋",
+          "C'était un plaisir de discuter. Revenez quand vous voulez !",
+          "Salut ! N'hésitez pas à revenir me voir."
+        ]
+      }
+    };
+
+    // Fonction qui analyse le texte selon les patterns
+    function getPatternResponse(text) {
+      for (let category in RESPONSES) {
+        const data = RESPONSES[category];
+        for (let pattern of data.patterns) {
+          if (pattern.test(text)) {
+            if (category === 'heure') {
+              const now = new Date();
+              return `Il est actuellement ${now.toLocaleTimeString('fr-FR')}.`;
+            } else if (category === 'au_revoir') {
+              // On répond "au revoir" mais on ne quitte pas, on continue la conversation.
+              return data.replies[Math.floor(Math.random() * data.replies.length)];
+            } else {
+              return data.replies[Math.floor(Math.random() * data.replies.length)];
+            }
+          }
+        }
+      }
+      return null; // aucun pattern trouvé
+    }
+
+    // ===== CHAT =====
+    let isProcessing = false;
+    let conversationHistory = [];
+    let lastTopic = '';
+
+    function createChatUI() {
+      dynamicTitle.textContent = 'AMJ IA';
+      dynamicContent.innerHTML = `
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message ai">👋 Bonjour ! Je suis AMJ IA. Posez-moi une question, ou envoyez une image.</div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Votre message..." autofocus>
+            <div class="btn-group">
+              <button id="imageUploadBtn" title="Importer une image"><i class="fas fa-image"></i></button>
+              <input type="file" id="fileInput" class="file-input-hidden" accept="image/*">
+            </div>
+            <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+          </div>
+          <div class="small-note">💬 Conversation · 🔍 Web (DuckDuckGo + Wikipedia) · 🖼️ Images</div>
+        </div>
+      `;
+
+      const input = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const messagesContainer = document.getElementById('chatMessages');
+      const imageUploadBtn = document.getElementById('imageUploadBtn');
+      const fileInput = document.getElementById('fileInput');
+
+      function scrollToBottom() {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function addMessage(text, type, sourceInfo = null, imageUrl = null) {
+        const div = document.createElement('div');
+        div.className = `message ${type}`;
+        if (imageUrl) {
+          div.innerHTML = `<img src="${imageUrl}" class="image-preview" alt="image">`;
+          if (text) {
+            div.innerHTML += `<div style="margin-top:4px;">${text}</div>`;
+          }
+        } else {
+          div.innerHTML = text;
+        }
+        if (sourceInfo && !imageUrl) {
+          const src = document.createElement('div');
+          src.className = 'source';
+          src.innerHTML = `<i class="fas fa-link"></i> ${sourceInfo}`;
+          div.appendChild(src);
+        }
+        messagesContainer.appendChild(div);
+        scrollToBottom();
+        // Historique (nettoyé des balises)
+        if (type === 'user') {
+          conversationHistory.push({ role: 'user', content: text.replace(/<[^>]*>/g, '') });
+        } else if (type === 'ai') {
+          conversationHistory.push({ role: 'assistant', content: text.replace(/<[^>]*>/g, '') });
+        }
+        if (conversationHistory.length > 20) conversationHistory.shift();
+      }
+
+      function showTyping() {
+        const typing = document.createElement('div');
+        typing.className = 'typing-indicator';
+        typing.id = 'typingIndicator';
+        typing.innerHTML = `<span>Réflexion</span><span class="dot"></span><span class="dot"></span><span class="dot"></span>`;
+        messagesContainer.appendChild(typing);
+        scrollToBottom();
+      }
+
+      function hideTyping() {
+        const el = document.getElementById('typingIndicator');
+        if (el) el.remove();
+      }
+
+      // Analyse d'image simplifiée
+      function analyzeImage(file) {
+        const name = file.name.toLowerCase();
+        let desc = "Je vois une image intéressante. ";
+        if (name.includes('chat') || name.includes('cat')) desc += "On dirait un chat. 🐱";
+        else if (name.includes('chien') || name.includes('dog')) desc += "C'est un chien. 🐶";
+        else if (name.includes('paysage') || name.includes('nature')) desc += "Un beau paysage. 🌄";
+        else if (name.includes('nourriture') || name.includes('food')) desc += "De la nourriture, appétissant ! 🍕";
+        else if (name.includes('voiture') || name.includes('car')) desc += "Une voiture. 🚗";
+        else if (name.includes('personne') || name.includes('portrait')) desc += "Un portrait. 😊";
+        else desc += "Elle semble captivante. 📸";
+        desc += ` (${Math.round(file.size/1024)} Ko, ${file.type})`;
+        return desc;
+      }
+
+      // Fonction principale
+      async function askAI(query, imageFile = null) {
+        if (isProcessing) return;
+        if (!query.trim() && !imageFile) return;
+
+        isProcessing = true;
+        sendBtn.disabled = true;
+        input.disabled = true;
+
+        // Afficher le message utilisateur
+        if (query.trim()) {
+          addMessage(`<i class="fas fa-user" style="margin-right:4px;"></i> ${escapeHtml(query)}`, 'user');
+        }
+
+        // Gestion de l'image
+        if (imageFile) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const imgUrl = e.target.result;
+            const analysis = analyzeImage(imageFile);
+            addMessage(analysis, 'ai', 'Analyse d\'image', imgUrl);
+            scrollToBottom();
+            isProcessing = false;
+            sendBtn.disabled = false;
+            input.disabled = false;
+            input.value = '';
+            input.focus();
+          };
+          reader.readAsDataURL(imageFile);
+          return;
+        }
+
+        // Traitement du texte
+        showTyping();
+        const cleanQuery = query.trim();
+
+        try {
+          let answer = null;
+          let source = '';
+
+          // 1. Vérifier si le message correspond à un pattern de conversation
+          const patternReply = getPatternResponse(cleanQuery);
+          if (patternReply) {
+            answer = patternReply;
+            source = 'Conversation';
+          } else {
+            // 2. Recherche web (DuckDuckGo + Wikipedia)
+            const ddgUrl =
+              `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQuery)}&format=json&no_html=1&skip_disambig=1&t=AMJ_IA`;
+            const ddgResp = await fetch(ddgUrl);
+            let found = false;
+            if (ddgResp.ok) {
+              const data = await ddgResp.json();
+              if (data.AbstractText && data.AbstractText.length > 20) {
+                answer = data.AbstractText;
+                source = data.AbstractURL ? `Source: ${data.AbstractURL}` : 'DuckDuckGo';
+                found = true;
+                lastTopic = cleanQuery;
+              } else if (data.RelatedTopics && data.RelatedTopics.length > 0) {
+                const first = data.RelatedTopics[0];
+                if (first.Text) {
+                  answer = first.Text;
+                  source = first.FirstURL ? `Lien: ${first.FirstURL}` : 'DuckDuckGo';
+                  found = true;
+                  lastTopic = cleanQuery;
+                } else if (first.Result) {
+                  const tmp = document.createElement('div');
+                  tmp.innerHTML = first.Result;
+                  const text = tmp.textContent || tmp.innerText;
+                  if (text && text.length > 15) {
+                    answer = text.substring(0, 350) + (text.length > 350 ? '…' : '');
+                    source = first.FirstURL ? `Lien: ${first.FirstURL}` : 'DuckDuckGo';
+                    found = true;
+                    lastTopic = cleanQuery;
+                  }
+                }
+              }
+            }
+
+            // Wikipedia si pas trouvé
+            if (!found) {
+              const wikiUrl =
+                `https://fr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanQuery)}?redirect=true`;
+              const wikiResp = await fetch(wikiUrl);
+              if (wikiResp.ok) {
+                const data = await wikiResp.json();
+                if (data.extract && data.extract.length > 30) {
+                  answer = data.extract;
+                  source = `Wikipedia (${data.title || cleanQuery})`;
+                  found = true;
+                  lastTopic = cleanQuery;
+                }
+              }
+            }
+
+            // Fallback
+            if (!found) {
+              const lower = cleanQuery.toLowerCase();
+              if (lower.includes('météo') || lower.includes('temps')) {
+                answer = "Pour la météo, consultez un site spécialisé. Je n'ai pas les données en temps réel.";
+              } else if (lower.includes('heure') || lower.includes('date')) {
+                const now = new Date();
+                answer = `Nous sommes le ${now.toLocaleDateString('fr-FR')} à ${now.toLocaleTimeString('fr-FR')}.`;
+              } else {
+                answer = `Je n'ai pas trouvé de réponse précise pour « ${cleanQuery} ». Peux-tu reformuler ?`;
+              }
+              source = 'Connaissances internes';
+            }
+          }
+
+          hideTyping();
+          addMessage(`<i class="fas fa-robot" style="margin-right:4px;"></i> ${escapeHtml(answer)}`, 'ai', source);
+
+          // Mention réseaux aléatoire
+          if (Math.random() > 0.6) {
+            const nets = ['Twitter', 'Reddit', 'LinkedIn', 'YouTube'];
+            const net = nets[Math.floor(Math.random() * nets.length)];
+            setTimeout(() => {
+              const extra = document.createElement('div');
+              extra.className = 'message ai';
+              extra.style.fontSize = '12px';
+              extra.style.opacity = '0.6';
+              extra.innerHTML = `<i class="fas fa-share-alt" style="margin-right:4px;"></i> 🔍 Mention sur ${net} : sujet discuté.`;
+              messagesContainer.appendChild(extra);
+              scrollToBottom();
+            }, 300);
+          }
+
+        } catch (error) {
+          hideTyping();
+          console.error('Erreur IA:', error);
+          addMessage(`❌ Erreur de connexion. Vérifiez votre réseau.`, 'ai', 'Erreur');
+        } finally {
+          isProcessing = false;
+          sendBtn.disabled = false;
+          input.disabled = false;
+          input.value = '';
+          input.focus();
+        }
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Événements
+      sendBtn.addEventListener('click', () => {
+        const q = input.value.trim();
+        if (q) askAI(q);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = input.value.trim();
+          if (q) askAI(q);
+        }
+      });
+
+      imageUploadBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (this.files && this.files[0]) {
+          const file = this.files[0];
+          if (file.type.startsWith('image/')) {
+            askAI('', file);
+          } else {
+            addMessage("⚠️ Veuillez importer une image.", 'ai', 'Erreur');
+          }
+        }
+        this.value = '';
+      });
+
+      setTimeout(() => input.focus(), 300);
+      window.__askAI = askAI;
+    }
+
+    // ===== TOGGLE ÉCRAN =====
+    function toggleScreen() {
+      if (!isScreenVisible) {
+        screenContainer.classList.remove('screen-hidden');
+        screenContainer.style.opacity = '0';
+        screenContainer.style.transform = 'translateY(8px)';
+        requestAnimationFrame(() => {
+          screenContainer.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          screenContainer.style.opacity = '1';
+          screenContainer.style.transform = 'translateY(0)';
+        });
+        isScreenVisible = true;
+        if (!window._chatInited) {
+          createChatUI();
+          window._chatInited = true;
+        } else {
+          dynamicTitle.textContent = 'AMJ IA';
+        }
+      } else {
+        screenContainer.style.opacity = '0';
+        screenContainer.style.transform = 'translateY(8px)';
+        setTimeout(() => {
+          screenContainer.classList.add('screen-hidden');
+          screenContainer.style.transition = 'none';
+          screenContainer.style.opacity = '';
+          screenContainer.style.transform = '';
+        }, 300);
+        isScreenVisible = false;
+      }
+    }
+
+    // Le bouton "Bienvenue" ne change pas de texte
+    welcomeBtn.addEventListener('click', toggleScreen);
+    backBtn.addEventListener('click', () => {
+      if (isScreenVisible) toggleScreen();
+    });
+
+    console.log('🚀 AMJ IA avec conversation, recherche web et images');
+  })();
+</script>
+</body>
+</html>
